@@ -27,9 +27,11 @@ export class TransactionController {
     const sortBy = req.query.sortBy as string | undefined;
     const sortOrder = req.query.sortOrder as "asc" | "desc" | undefined;
 
+    const status = (req.query.status as string | undefined) ?? undefined;
+
     const result = await this.transactionService.getUserTransactions(
       authUserId,
-      { page, take, sortBy, sortOrder }
+      { page, take, sortBy, sortOrder, status }
     );
 
     return res.status(200).send(result);
